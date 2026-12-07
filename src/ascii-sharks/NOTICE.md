@@ -11,6 +11,15 @@ This directory vendors the ASCII ocean engine from
 
 Local modifications (2026-12-08):
 
+- Death Stranding-inspired art direction (2026-12-08, later pass):
+  - the black stage is the default night variant; the paper stage is a cold
+    fog day. Both are reachable from the lower-left DAY / NIGHT control
+    (and `?theme=light` / `?theme=dark`);
+  - fish, ripple, shimmer, bubble and accent palettes were retuned to a
+    cold grey-green/amber set instead of the original cyan/neon one;
+  - on the black stage the fish read as pale ghosts at low opacity, the
+    sharks sit slightly back in the fog, and coloured shark flecks were
+    reduced to a few muted ambers.
 - `renderer.ts`:
   - dim slate ink and grid instead of pure black;
   - four `><>`-family fish silhouettes with muted blue/sepia/indigo/

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100&family=Geist+Mono:wght@600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -13,8 +13,8 @@ body,
 body {
   margin: 0;
   overflow: hidden;
-  background: #f7f6f3;
-  color: #26363b;
+  background: #e9eeeb;
+  color: #1a2426;
   font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -25,7 +25,7 @@ canvas {
 }
 
 ::selection {
-  background: rgba(38, 54, 59, 0.14);
+  background: rgba(30, 46, 48, 0.16);
 }
 
 /* Sunlight: a soft warm source at the top-right, with faint diagonal shafts. */
@@ -46,9 +46,9 @@ canvas {
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(255, 239, 204, 0.85) 0%,
-    rgba(255, 232, 188, 0.32) 38%,
-    rgba(255, 232, 188, 0) 68%
+    rgba(244, 249, 246, 0.8) 0%,
+    rgba(212, 228, 223, 0.3) 38%,
+    rgba(212, 228, 223, 0) 68%
   );
   filter: blur(18px);
 }
@@ -59,20 +59,20 @@ canvas {
   background:
     repeating-linear-gradient(
       135deg,
-      rgba(255, 248, 226, 0) 0 5.2%,
-      rgba(255, 248, 226, 0.62) 6.8%,
-      rgba(255, 246, 220, 0) 9.6%,
-      rgba(255, 248, 226, 0) 15%
+      rgba(244, 250, 247, 0) 0 5.2%,
+      rgba(244, 250, 247, 0.5) 6.8%,
+      rgba(238, 247, 243, 0) 9.6%,
+      rgba(238, 247, 243, 0) 15%
     ),
     repeating-linear-gradient(
       123deg,
-      rgba(255, 244, 214, 0) 0 8.5%,
-      rgba(255, 244, 214, 0.2) 10%,
-      rgba(255, 244, 214, 0) 13.5%,
-      rgba(255, 244, 214, 0) 21%
+      rgba(236, 246, 241, 0) 0 8.5%,
+      rgba(236, 246, 241, 0.18) 10%,
+      rgba(236, 246, 241, 0) 13.5%,
+      rgba(236, 246, 241, 0) 21%
     );
   filter: blur(9px);
-  opacity: 0.62;
+  opacity: 0.55;
   -webkit-mask-image: radial-gradient(
     ellipse 75% 85% at 82% 6%,
     #000 0%,
@@ -91,23 +91,24 @@ canvas {
 .sunlight--dark .sun-glow {
   background: radial-gradient(
     circle,
-    rgba(150, 220, 238, 0.3) 0%,
-    rgba(110, 200, 230, 0.12) 40%,
+    rgba(168, 190, 184, 0.17) 0%,
+    rgba(120, 150, 150, 0.06) 40%,
     transparent 70%
   );
-  filter: blur(24px);
+  filter: blur(30px);
 }
 
 .sunlight--dark .sun-rays {
   background: repeating-linear-gradient(
-    135deg,
-    rgba(180, 235, 255, 0) 0 5.2%,
-    rgba(180, 235, 255, 0.28) 6.8%,
-    transparent 9.6%,
-    transparent 15%
+    112deg,
+    rgba(190, 214, 208, 0) 0 6.5%,
+    rgba(190, 214, 208, 0.09) 8%,
+    transparent 11%,
+    transparent 19%
   );
   mix-blend-mode: screen;
-  opacity: 0.45;
+  opacity: 0.18;
+  animation-duration: 30s;
 }
 
 @keyframes sun-breathe {
@@ -158,6 +159,426 @@ canvas {
 
 @media (prefers-reduced-motion: reduce) {
   .bird-haze {
+    transition: none;
+  }
+}
+
+/* Drifting fog banks: the whole scene sits in weather, not a clean tank. */
+.fog-bank {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    rgba(196, 214, 208, 0.55),
+    rgba(196, 214, 208, 0.18) 55%,
+    transparent 78%
+  );
+  filter: blur(42px);
+  opacity: 0.28;
+  will-change: transform;
+}
+
+.fog-bank--a {
+  top: -18%;
+  left: -12%;
+  width: 78vw;
+  height: 52vh;
+  animation: fog-a 64s ease-in-out infinite alternate;
+}
+
+.fog-bank--b {
+  right: -14%;
+  bottom: -24%;
+  width: 88vw;
+  height: 56vh;
+  opacity: 0.2;
+  animation: fog-b 84s ease-in-out infinite alternate;
+}
+
+.fog-bank--c {
+  top: 24%;
+  left: 16%;
+  width: 68vw;
+  height: 34vh;
+  opacity: 0.16;
+  animation: fog-c 72s ease-in-out infinite alternate;
+}
+
+.fog-bank--d {
+  bottom: -18%;
+  left: 4%;
+  width: 92vw;
+  height: 32vh;
+  opacity: 0.2;
+  animation: fog-b 76s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes fog-a {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -2%, 0) scale(1.1);
+  }
+}
+
+@keyframes fog-b {
+  from {
+    transform: translate3d(2%, 0, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+}
+
+@keyframes fog-c {
+  from {
+    transform: translate3d(0, 1%, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(-3%, -1%, 0) scale(1.06);
+  }
+}
+
+/* A low veil of mist so the horizon-less water still feels deep. */
+.fog-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 112% 82% at 50% 32%,
+      rgba(150, 174, 168, 0.09) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(160, 182, 178, 0.1) 0%,
+      transparent 30%,
+      transparent 60%,
+      rgba(118, 144, 140, 0.18) 100%
+    ),
+    radial-gradient(
+      ellipse 90% 58% at 50% 108%,
+      rgba(150, 172, 168, 0.2) 0%,
+      transparent 70%
+    );
+}
+
+/* A distant chiral bloom: the one warm note in an otherwise cold scene. */
+.chiral-glow {
+  position: absolute;
+  top: 4%;
+  right: 8%;
+  width: 42vmin;
+  height: 42vmin;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(198, 128, 72, 0.32) 0%,
+    rgba(198, 128, 72, 0.09) 38%,
+    transparent 66%
+  );
+  filter: blur(34px);
+  opacity: 0.5;
+  animation: chiral-breathe 11s ease-in-out infinite alternate;
+}
+
+@keyframes chiral-breathe {
+  from {
+    opacity: 0.3;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 0.5;
+    transform: scale(1.06);
+  }
+}
+
+.sunlight:not(.sunlight--dark) .chiral-glow {
+  top: 0;
+  right: 4%;
+  filter: blur(46px);
+  opacity: 0.28;
+  animation: none;
+}
+
+/* Film layer: vignette plus a fine, static grain over everything. */
+.film {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.film-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 46%,
+    transparent 42%,
+    rgba(2, 5, 6, 0.52) 100%
+  );
+}
+
+.film-grain {
+  position: absolute;
+  inset: -40%;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  filter: grayscale(1) contrast(1.4);
+}
+
+.film--light .film-vignette {
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 46%,
+    transparent 46%,
+    rgba(38, 54, 59, 0.16) 100%
+  );
+}
+
+.film--light .film-grain {
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+
+/* Timefall, drawn as ASCII drizzle above the water. */
+.timefall {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog-bank,
+  .chiral-glow {
+    animation: none;
+  }
+}
+
+/* Centered wordmark: hairline capitals with the wide tracking of a title card. */
+.wordmark {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wordmark__lockup {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+/* A pocket of thicker fog keeps the mark readable over passing sharks. */
+.wordmark__lockup::before {
+  content: '';
+  position: absolute;
+  inset: -2.5em -4em;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 9, 10, 0.52) 0%,
+    rgba(5, 9, 10, 0.32) 44%,
+    rgba(5, 9, 10, 0) 76%
+  );
+  filter: blur(14px);
+}
+
+.wordmark--light .wordmark__lockup::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(233, 238, 235, 0.48) 0%,
+    rgba(233, 238, 235, 0.28) 44%,
+    rgba(233, 238, 235, 0) 76%
+  );
+}
+
+.wordmark__rule {
+  width: 2.6rem;
+  height: 1px;
+  background: rgba(198, 138, 88, 0.7);
+  animation: rule-in 3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wordmark--light .wordmark__rule {
+  background: rgba(166, 104, 58, 0.62);
+}
+
+.wordmark__text {
+  margin: 0 -0.32em 0 0;
+  color: #fff;
+  font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(1.55rem, 4.6vw, 3.4rem);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Fog-coloured glow softens whatever crosses directly behind the mark. */
+  text-shadow:
+    0 0 18px rgba(5, 9, 10, 0.9),
+    0 0 40px rgba(5, 9, 10, 0.45);
+  animation: wordmark-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wordmark--light .wordmark__text {
+  color: #182022;
+  text-shadow:
+    0 0 18px rgba(233, 238, 235, 0.9),
+    0 0 40px rgba(233, 238, 235, 0.45);
+}
+
+@keyframes wordmark-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.46em;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.32em;
+    filter: blur(0);
+  }
+}
+
+@keyframes rule-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark__text,
+  .wordmark__rule {
+    animation: none;
+  }
+}
+
+/* Theme switch: a small instrument panel in the lower-left fog. */
+.theme-toggle {
+  position: absolute;
+  bottom: clamp(1rem, 2.2vw, 1.9rem);
+  left: clamp(1rem, 2.2vw, 1.9rem);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0.35rem;
+  border: 1px solid rgba(218, 230, 224, 0.2);
+  border-radius: 2px;
+  background: rgba(5, 9, 10, 0.32);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #e6ede9;
+  font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease;
+}
+
+.theme-toggle--light {
+  border-color: rgba(24, 34, 36, 0.22);
+  background: rgba(233, 238, 235, 0.36);
+  color: #1a2426;
+}
+
+.theme-toggle__item {
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle__separator {
+  width: 1px;
+  height: 0.75rem;
+  margin: 0 0.1rem;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.theme-toggle__option {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.45rem 0.55rem;
+  color: inherit;
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.42;
+  cursor: pointer;
+  transition:
+    opacity 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.theme-toggle__option:hover {
+  opacity: 0.75;
+}
+
+.theme-toggle__option.is-active {
+  opacity: 1;
+}
+
+.theme-toggle__dot {
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: 0.55;
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.theme-toggle__option.is-active .theme-toggle__dot {
+  background: #c98a4e;
+  box-shadow: 0 0 8px rgba(201, 138, 78, 0.55);
+  opacity: 1;
+}
+
+.theme-toggle__option:focus-visible {
+  outline: 1px solid rgba(201, 138, 78, 0.8);
+  outline-offset: 1px;
+}
+
+@media (max-width: 720px) {
+  .theme-toggle {
+    bottom: 0.9rem;
+    left: 0.9rem;
+  }
+
+  .theme-toggle__option {
+    padding: 0.42rem 0.48rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle__option,
+  .theme-toggle__dot {
     transition: none;
   }
 }

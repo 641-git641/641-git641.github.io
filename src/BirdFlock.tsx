@@ -21,6 +21,8 @@ function random(min: number, max: number): number {
 export default function BirdFlock({ theme }: { theme: Theme }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hazeRef = useRef<HTMLDivElement>(null);
+  const themeRef = useRef(theme);
+  themeRef.current = theme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -32,8 +34,6 @@ export default function BirdFlock({ theme }: { theme: Theme }) {
     const reduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
-    const ink: readonly [number, number, number] =
-      theme === 'dark' ? [235, 230, 219] : [42, 56, 60];
 
     let raf = 0;
     let last = performance.now();
@@ -120,6 +120,10 @@ export default function BirdFlock({ theme }: { theme: Theme }) {
     };
 
     const draw = () => {
+      const dark = themeRef.current === 'dark';
+      const ink: readonly [number, number, number] = dark
+        ? [214, 224, 220]
+        : [42, 56, 60];
       ctx.clearRect(0, 0, width, height);
       ctx.font = `600 ${birdFontSize}px ${FONT}`;
 
@@ -155,7 +159,7 @@ export default function BirdFlock({ theme }: { theme: Theme }) {
         const x = (bird.x + 0.5) * cellW;
         const y = (bird.y + 0.5) * cellH;
 
-        if (theme === 'light') {
+        if (!dark) {
           ctx.fillStyle = `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, ${(
             bird.alpha * 0.18
           ).toFixed(3)})`;
@@ -196,7 +200,7 @@ export default function BirdFlock({ theme }: { theme: Theme }) {
       cancelAnimationFrame(raf);
       observer.disconnect();
     };
-  }, [theme]);
+  }, []);
 
   return (
     <>

@@ -16,28 +16,30 @@ const FISH_ALPHAS = [0.34, 0.48, 0.62, 0.78, 1];
 const FISH_SPRITES = ["><>", "><>>", "<><", "><(((>"];
 /** Single-character marks for the dense distant schools. */
 const FISH_MARKS = ["-", "~", "|", "=", "."];
+/** On the black stage the schools read as pale ghosts in fog, not bright sparks. */
+const FISH_ALPHAS_DARK = [0.24, 0.36, 0.5, 0.62, 0.78];
 const FISH_TINTS: [number, number, number][] = [
-  [54, 74, 78],
-  [84, 66, 50],
-  [58, 62, 80],
-  [64, 78, 64],
+  [40, 58, 62],
+  [72, 60, 48],
+  [46, 50, 66],
+  [50, 64, 56],
 ];
 const FISH_TINTS_DARK: [number, number, number][] = [
-  [190, 210, 215],
-  [214, 194, 164],
-  [184, 194, 214],
-  [190, 214, 190],
+  [188, 202, 196],
+  [156, 168, 164],
+  [170, 184, 192],
+  [176, 152, 122],
 ];
 
-/** Cool water ink with warm sunlit flecks; used by ripples and splashes. */
-const RIPPLE_LIGHT: [number, number, number] = [52, 92, 126];
-const RIPPLE_DARK: [number, number, number] = [148, 202, 224];
+/** Fog-cold water ink with sparse amber glints, like chiral light on timefall. */
+const RIPPLE_LIGHT: [number, number, number] = [72, 100, 112];
+const RIPPLE_DARK: [number, number, number] = [122, 148, 146];
 const GLINT_LIGHT: [number, number, number] = [190, 110, 70];
-const GLINT_DARK: [number, number, number] = [228, 185, 135];
-const BUBBLE_LIGHT: [number, number, number] = [94, 134, 146];
-const BUBBLE_DARK: [number, number, number] = [168, 212, 222];
+const GLINT_DARK: [number, number, number] = [196, 138, 88];
+const BUBBLE_LIGHT: [number, number, number] = [104, 132, 138];
+const BUBBLE_DARK: [number, number, number] = [142, 166, 162];
 const SHIMMER_LIGHT: [number, number, number] = [255, 240, 198];
-const SHIMMER_DARK: [number, number, number] = [196, 232, 238];
+const SHIMMER_DARK: [number, number, number] = [180, 202, 196];
 
 function rgba3(color: [number, number, number], alpha: number): string {
   return `rgba(${color[0]},${color[1]},${color[2]},${alpha})`;
@@ -75,7 +77,7 @@ const DOT_RGB: [number, number, number][] = [
 const DOT_BASE_ALPHA = [1, 1, 1, 1, 1];
 const WAKE = DOT_RGB.length - 1;
 
-const ACCENTS = ["#e0892c", "#e03a32", "#b44ae0", "#33c8cc", "#3cb54a", "#3150e8", "#d9c14a"];
+const ACCENTS = ["#cf8a4a", "#b97a45", "#d6b98d", "#a76a3f"];
 
 export type Theme = "dark" | "light";
 /** How much of each shark to build. The blueprint pages step through these. */
@@ -106,45 +108,47 @@ interface Palette {
   line: string;
 }
 
-const PAPER = [247, 246, 243];
-const INK = [38, 48, 52];
+const PAPER = [234, 239, 236];
+const INK = [26, 34, 36];
 
 const PALETTES: Record<Theme, Palette> = {
   dark: {
-    bg: "#000",
-    grid: "rgba(255,255,255,0.055)",
+    // Death Stranding weather: near-black water under cold fog, bone-white
+    // creatures, and only a few muted chiral amber accents.
+    bg: "#05090a",
+    grid: "rgba(196,214,208,0.032)",
     fish: [230, 238, 255],
-    wake: [110, 230, 255],
-    wakeAlpha: 1,
+    wake: [150, 186, 182],
+    wakeAlpha: 0.5,
     heatHot: [255, 120, 60],
     heatCool: [220, 40, 40],
-    glyphLit: "#0e0f13",
-    glyphShadow: "#1b1d24",
+    glyphLit: "#0a0f10",
+    glyphShadow: "#111718",
     eye: "#9aa0ad",
-    fleck: "#ffffff",
-    spot: "#f2f6ff",
-    mouth: "#c9d2e6",
+    fleck: "#f2f5ef",
+    spot: "#dde4de",
+    mouth: "#aebcb8",
     accents: ACCENTS,
     tone: (level, tr, tg, tb) =>
-      `rgb(${Math.min(255, Math.round(level * tr))},${Math.min(255, Math.round(level * tg))},${Math.min(255, Math.round(level * tb + 4))})`,
-    line: "rgba(235,230,219,0.75)",
+      `rgb(${Math.min(255, Math.round(level * 0.74 * tr))},${Math.min(255, Math.round(level * 0.76 * tg))},${Math.min(255, Math.round(level * 0.74 * tb + 3))})`,
+    line: "rgba(210,222,216,0.7)",
   },
   // Graphite on paper: lit skin fades toward the paper, shadow sinks toward the ink.
   // Species tints are applied at half strength so it still reads as a drawing.
   light: {
-    bg: "#f7f6f3",
-    grid: "rgba(38,48,52,0.09)",
-    fish: [54, 74, 78],
+    bg: "#e9eeeb",
+    grid: "rgba(30,38,40,0.06)",
+    fish: [40, 56, 60],
     wake: [35, 35, 35],
     wakeAlpha: 0.45,
     heatHot: [35, 35, 35],
     heatCool: [35, 35, 35],
     glyphLit: "#232323",
     glyphShadow: "#161616",
-    eye: "#f7f6f3",
-    fleck: "#f7f6f3",
-    spot: "#f7f6f3",
-    mouth: "#f7f6f3",
+    eye: "#e9eeeb",
+    fleck: "#e9eeeb",
+    spot: "#e9eeeb",
+    mouth: "#e9eeeb",
     accents: [],
     tone: (level, tr, tg, tb) => {
       const k = clamp(level / 255, 0, 1);
@@ -152,7 +156,7 @@ const PALETTES: Record<Theme, Palette> = {
         Math.max(0, Math.min(PAPER[i], Math.round((INK[i] + (PAPER[i] - INK[i]) * k) * (1 + (t - 1) * 0.5))));
       return `rgb(${ch(0, tr)},${ch(1, tg)},${ch(2, tb)})`;
     },
-    line: "rgba(38,48,52,0.75)",
+    line: "rgba(30,38,40,0.75)",
   },
 };
 
@@ -565,8 +569,9 @@ export class AsciiRenderer {
       }
     }
     const tints = this.theme === "light" ? FISH_TINTS : FISH_TINTS_DARK;
+    const alphas = this.theme === "light" ? FISH_ALPHAS : FISH_ALPHAS_DARK;
     this.fishTintStyles = tints.map((tint) =>
-      FISH_ALPHAS.map((a) => rgba3(tint, a)),
+      alphas.map((a) => rgba3(tint, a)),
     );
     if (this.cols > 0) this.paintBackground();
   }
@@ -648,18 +653,18 @@ export class AsciiRenderer {
     const depth = g.createLinearGradient(W, 0, 0, H);
     if (this.theme === "light") {
       depth.addColorStop(0, this.palette.bg);
-      depth.addColorStop(0.24, "#f2f7f3");
-      depth.addColorStop(0.44, "#e9f2ed");
-      depth.addColorStop(0.55, "#e4efe9");
-      depth.addColorStop(0.63, "#e8f1ec");
-      depth.addColorStop(0.78, "#d8e6e1");
-      depth.addColorStop(1, "#c4d9d2");
+      depth.addColorStop(0.24, "#eef3f0");
+      depth.addColorStop(0.44, "#e4eee9");
+      depth.addColorStop(0.55, "#dbe8e2");
+      depth.addColorStop(0.63, "#d3e2dc");
+      depth.addColorStop(0.78, "#c8dcd5");
+      depth.addColorStop(1, "#b9d0ca");
     } else {
       depth.addColorStop(0, this.palette.bg);
-      depth.addColorStop(0.45, "#010506");
-      depth.addColorStop(0.65, "#02100f");
-      depth.addColorStop(0.82, "#031715");
-      depth.addColorStop(1, "#04201d");
+      depth.addColorStop(0.32, "#0a1112");
+      depth.addColorStop(0.56, "#070e0f");
+      depth.addColorStop(0.8, "#050a0b");
+      depth.addColorStop(1, "#030607");
     }
     g.fillStyle = depth;
     g.fillRect(0, 0, W, H);
@@ -702,17 +707,20 @@ export class AsciiRenderer {
     };
 
     if (this.theme === "light") {
-      stratum(H * 0.22, H * 0.55, 148, 184, 174, 0.13);
-      stratum(H * 0.42, H * 0.76, 94, 150, 150, 0.16);
-      stratum(H * 0.66, H * 1.04, 58, 118, 124, 0.2);
+      stratum(H * 0.18, H * 0.52, 160, 184, 178, 0.12);
+      stratum(H * 0.44, H * 0.8, 110, 144, 142, 0.14);
+      stratum(H * 0.68, H * 1.04, 72, 110, 112, 0.17);
 
-      wash(W * 0.16, H * 0.78, Math.max(W, H) * 0.55, 62, 132, 128, 0.22);
-      wash(W * 0.78, H * 0.56, Math.max(W, H) * 0.48, 82, 112, 162, 0.17);
+      wash(W * 0.16, H * 0.78, Math.max(W, H) * 0.55, 70, 116, 112, 0.16);
+      wash(W * 0.78, H * 0.54, Math.max(W, H) * 0.48, 86, 106, 138, 0.12);
     } else {
-      stratum(H * 0.3, H * 0.7, 20, 70, 75, 0.14);
-      stratum(H * 0.55, H * 1.04, 18, 55, 70, 0.2);
-      wash(W * 0.18, H * 0.8, Math.max(W, H) * 0.5, 22, 80, 82, 0.2);
-      wash(W * 0.78, H * 0.5, Math.max(W, H) * 0.45, 28, 50, 90, 0.16);
+      // A cold fog ceiling, a darker mid-water, and a near-black trench.
+      stratum(H * 0.08, H * 0.48, 150, 172, 168, 0.07);
+      stratum(H * 0.44, H * 0.84, 70, 96, 96, 0.075);
+      stratum(H * 0.68, H * 1.04, 26, 44, 46, 0.1);
+      wash(W * 0.16, H * 0.8, Math.max(W, H) * 0.55, 60, 86, 86, 0.1);
+      wash(W * 0.78, H * 0.48, Math.max(W, H) * 0.5, 52, 64, 80, 0.08);
+      wash(W * 0.52, H * 0.12, Math.max(W, H) * 0.45, 150, 170, 164, 0.05);
     }
 
     paintGrid(g, W, H, cw, ch, dpr, this.palette.grid);
@@ -737,8 +745,8 @@ export class AsciiRenderer {
       ly,
       Math.max(width, height) * 0.48,
     );
-    pool.addColorStop(0, rgba3(color, this.theme === "light" ? 0.1 : 0.06));
-    pool.addColorStop(0.55, rgba3(color, this.theme === "light" ? 0.04 : 0.025));
+    pool.addColorStop(0, rgba3(color, this.theme === "light" ? 0.1 : 0.08));
+    pool.addColorStop(0.55, rgba3(color, this.theme === "light" ? 0.04 : 0.035));
     pool.addColorStop(1, rgba3(color, 0));
     ctx.fillStyle = pool;
     ctx.fillRect(0, 0, width, height);
@@ -792,7 +800,7 @@ export class AsciiRenderer {
     ctx.font = `600 ${Math.round(ch * 0.74)}px ${this.fontFamily}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = rgba3(ripple, this.theme === "light" ? 0.19 : 0.2);
+    ctx.fillStyle = rgba3(ripple, this.theme === "light" ? 0.19 : 0.28);
 
     for (let band = 0; band < bandCount; band += 1) {
       const baseY = ((band + 0.5) / bandCount) * rows;
@@ -823,7 +831,7 @@ export class AsciiRenderer {
     }
 
     // Warm flecks on the sunlit side of the ripples: teal water + terracotta light.
-    ctx.fillStyle = rgba3(glint, this.theme === "light" ? 0.2 : 0.16);
+    ctx.fillStyle = rgba3(glint, this.theme === "light" ? 0.2 : 0.22);
 
     for (let band = 0; band < bandCount; band += 1) {
       const baseY = ((band + 0.5) / bandCount) * rows;
@@ -1527,7 +1535,7 @@ export class AsciiRenderer {
         const set = shade >= 0.5 ? EDGE_HEAVY : EDGE_LIGHT;
         const g = (70 + shade * 80) * dim;
         ctx.fillStyle =
-          stage === "full" && palette.accents.length && roll < 0.07
+          stage === "full" && palette.accents.length && roll < 0.02
             ? palette.accents[key % palette.accents.length]
             : palette.tone(g, tr, tg, tb);
         ctx.fillText(set[(key >>> 8) % set.length], x + cw / 2, y + ch / 2 + 1);
@@ -1573,8 +1581,8 @@ export class AsciiRenderer {
       else if (flag === FLAG_MARK) color = palette.tone(70, tr, tg, tb);
       else if (flag === FLAG_SPOT || flag === FLAG_FLECK) color = palette.spot;
       else if (flag === FLAG_MOUTH) color = palette.mouth;
-      else if (palette.accents.length && roll < 0.09) color = palette.accents[key % palette.accents.length];
-      else if (roll < 0.13) color = palette.fleck;
+      else if (palette.accents.length && roll < 0.025) color = palette.accents[key % palette.accents.length];
+      else if (roll < 0.07) color = palette.fleck;
       else color = shade > 0.55 ? palette.glyphLit : palette.glyphShadow;
       ctx.fillStyle = color;
       ctx.fillText(glyph, x + cw / 2, y + ch / 2 + 1);
