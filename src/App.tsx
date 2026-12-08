@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import OceanCanvas from './OceanCanvas';
-import ThemeToggle from './ThemeToggle';
 import type { Theme } from './ascii-sharks';
 
 const STORAGE_KEY = 'ocean-theme';
@@ -41,8 +40,7 @@ export default function App() {
         theme === 'dark' ? 'bg-[#05090a]' : 'bg-[#e9eeeb]'
       }`}
     >
-      <OceanCanvas theme={theme} />
-      <ThemeToggle theme={theme} onChange={changeTheme} />
+      <OceanCanvas theme={theme} onThemeChange={changeTheme} />
     </main>
   );
 }

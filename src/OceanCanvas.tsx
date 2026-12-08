@@ -3,6 +3,7 @@ import { OceanEngine, type SharkSpec, type Theme } from './ascii-sharks';
 import Atmosphere from './Atmosphere';
 import Timefall from './Timefall';
 import BirdFlock from './BirdFlock';
+import Hero from './Hero';
 
 const SHARKS: SharkSpec[] = [
   { kind: 'whale', size: 1.05 },
@@ -13,7 +14,13 @@ const SHARKS: SharkSpec[] = [
 
 const MOBILE_SHARKS: SharkSpec[] = [{ kind: 'whale', size: 0.95 }];
 
-export default function OceanCanvas({ theme }: { theme: Theme }) {
+export default function OceanCanvas({
+  theme,
+  onThemeChange,
+}: {
+  theme: Theme;
+  onThemeChange: (theme: Theme) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<OceanEngine | null>(null);
   const themeRef = useRef(theme);
@@ -79,12 +86,7 @@ export default function OceanCanvas({ theme }: { theme: Theme }) {
       <Atmosphere theme={theme} />
       <Timefall theme={theme} />
       <BirdFlock theme={theme} />
-      <div className={`wordmark${theme === 'light' ? ' wordmark--light' : ''}`}>
-        <div className="wordmark__lockup">
-          <h1 className="wordmark__text">641-git641</h1>
-          <span className="wordmark__rule" aria-hidden="true" />
-        </div>
-      </div>
+      <Hero theme={theme} onThemeChange={onThemeChange} />
     </>
   );
 }

@@ -361,6 +361,15 @@ canvas {
 
 /* Centered wordmark: hairline capitals with the wide tracking of a title card. */
 .wordmark {
+  --ink: #f1f5f1;
+  --ink-soft: rgba(241, 245, 241, 0.74);
+  --ink-dim: rgba(241, 245, 241, 0.5);
+  --line: rgba(241, 245, 241, 0.16);
+  --fog: rgba(5, 9, 10, 0.9);
+  --accent: #c98a4e;
+  --cn: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --greeting-a: #f4f7f3;
+  --greeting-b: rgba(244, 247, 243, 0.42);
   position: absolute;
   inset: 0;
   z-index: 4;
@@ -370,44 +379,79 @@ canvas {
   user-select: none;
 }
 
+.wordmark--light {
+  --ink: #182022;
+  --ink-soft: rgba(24, 32, 34, 0.8);
+  --ink-dim: rgba(24, 32, 34, 0.6);
+  --line: rgba(24, 32, 34, 0.18);
+  --fog: rgba(233, 238, 235, 0.92);
+  --accent: #a6683a;
+  --greeting-a: #182022;
+  --greeting-b: rgba(24, 32, 34, 0.45);
+}
+
 .wordmark__lockup {
+  --line-gap: 1.15rem;
   position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.1rem;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.wordmark.is-open .wordmark__lockup {
+  transform: translateY(-157px);
+}
+
+.hero__name {
+  --title-size: clamp(1.55rem, 4.6vw, 3.4rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: var(--line-gap);
+  font-size: var(--title-size);
 }
 
 /* A pocket of thicker fog keeps the mark readable over passing sharks. */
 .wordmark__lockup::before {
   content: '';
   position: absolute;
-  inset: -2.5em -4em;
+  inset: -1.5em -3em;
   z-index: -1;
   background: radial-gradient(
     ellipse at center,
-    rgba(5, 9, 10, 0.52) 0%,
-    rgba(5, 9, 10, 0.32) 44%,
+    rgba(5, 9, 10, 0.36) 0%,
+    rgba(5, 9, 10, 0.2) 44%,
     rgba(5, 9, 10, 0) 76%
   );
-  filter: blur(14px);
+  filter: blur(16px);
 }
 
 .wordmark--light .wordmark__lockup::before {
   background: radial-gradient(
     ellipse at center,
-    rgba(233, 238, 235, 0.48) 0%,
-    rgba(233, 238, 235, 0.28) 44%,
+    rgba(233, 238, 235, 0.32) 0%,
+    rgba(233, 238, 235, 0.17) 44%,
     rgba(233, 238, 235, 0) 76%
   );
 }
 
 .wordmark__rule {
-  width: 2.6rem;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   height: 1px;
   background: rgba(198, 138, 88, 0.7);
-  animation: rule-in 3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform: scaleX(0.08);
+  transform-origin: center;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.wordmark.is-open .wordmark__rule {
+  transform: scaleX(1);
 }
 
 .wordmark--light .wordmark__rule {
@@ -418,7 +462,6 @@ canvas {
   margin: 0 -0.32em 0 0;
   color: #fff;
   font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(1.55rem, 4.6vw, 3.4rem);
   font-weight: 100;
   line-height: 1;
   letter-spacing: 0.32em;
@@ -426,16 +469,72 @@ canvas {
   white-space: nowrap;
   /* Fog-coloured glow softens whatever crosses directly behind the mark. */
   text-shadow:
-    0 0 18px rgba(5, 9, 10, 0.9),
-    0 0 40px rgba(5, 9, 10, 0.45);
+    0 0 12px rgba(5, 9, 10, 0.6),
+    0 0 28px rgba(5, 9, 10, 0.24);
   animation: wordmark-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .wordmark--light .wordmark__text {
   color: #182022;
   text-shadow:
-    0 0 18px rgba(233, 238, 235, 0.9),
-    0 0 40px rgba(233, 238, 235, 0.45);
+    0 0 12px rgba(233, 238, 235, 0.6),
+    0 0 28px rgba(233, 238, 235, 0.24);
+}
+
+/* The inverted call-to-action under the name. */
+.hero__click {
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  padding: 0.45rem 0.8rem;
+  color: #05090a;
+  font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 100;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.55px rgba(236, 244, 240, 0.95);
+  cursor: pointer;
+  transition:
+    color 0.35s ease,
+    -webkit-text-stroke-color 0.35s ease,
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.hero__click:hover {
+  color: #fff;
+  -webkit-text-stroke-color: rgba(5, 9, 10, 0.85);
+}
+
+.hero__click:focus-visible {
+  outline: 1px solid rgba(201, 138, 78, 0.8);
+  outline-offset: 3px;
+}
+
+.hero__click:disabled {
+  cursor: default;
+}
+
+.wordmark--light .hero__click {
+  color: #fff;
+  -webkit-text-stroke-color: rgba(24, 32, 34, 0.9);
+}
+
+.wordmark--light .hero__click:hover {
+  color: #182022;
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.9);
+}
+
+.wordmark.is-open .hero__click {
+  opacity: 0;
+  transform: translateY(7px);
+  pointer-events: none;
 }
 
 @keyframes wordmark-in {
@@ -451,134 +550,8 @@ canvas {
   }
 }
 
-@keyframes rule-in {
-  from {
-    opacity: 0;
-    transform: scaleX(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .wordmark__text,
-  .wordmark__rule {
+  .wordmark__text {
     animation: none;
-  }
-}
-
-/* Theme switch: a small instrument panel in the lower-left fog. */
-.theme-toggle {
-  position: absolute;
-  bottom: clamp(1rem, 2.2vw, 1.9rem);
-  left: clamp(1rem, 2.2vw, 1.9rem);
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  padding: 0.3rem 0.35rem;
-  border: 1px solid rgba(218, 230, 224, 0.2);
-  border-radius: 2px;
-  background: rgba(5, 9, 10, 0.32);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #e6ede9;
-  font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
-  transition:
-    background-color 0.45s ease,
-    border-color 0.45s ease,
-    color 0.45s ease;
-}
-
-.theme-toggle--light {
-  border-color: rgba(24, 34, 36, 0.22);
-  background: rgba(233, 238, 235, 0.36);
-  color: #1a2426;
-}
-
-.theme-toggle__item {
-  display: flex;
-  align-items: center;
-}
-
-.theme-toggle__separator {
-  width: 1px;
-  height: 0.75rem;
-  margin: 0 0.1rem;
-  background: currentColor;
-  opacity: 0.18;
-}
-
-.theme-toggle__option {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0.45rem 0.55rem;
-  color: inherit;
-  font: inherit;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  opacity: 0.42;
-  cursor: pointer;
-  transition:
-    opacity 0.35s ease,
-    background-color 0.35s ease;
-}
-
-.theme-toggle__option:hover {
-  opacity: 0.75;
-}
-
-.theme-toggle__option.is-active {
-  opacity: 1;
-}
-
-.theme-toggle__dot {
-  width: 0.3rem;
-  height: 0.3rem;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px currentColor;
-  opacity: 0.55;
-  transition:
-    background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    opacity 0.35s ease;
-}
-
-.theme-toggle__option.is-active .theme-toggle__dot {
-  background: #c98a4e;
-  box-shadow: 0 0 8px rgba(201, 138, 78, 0.55);
-  opacity: 1;
-}
-
-.theme-toggle__option:focus-visible {
-  outline: 1px solid rgba(201, 138, 78, 0.8);
-  outline-offset: 1px;
-}
-
-@media (max-width: 720px) {
-  .theme-toggle {
-    bottom: 0.9rem;
-    left: 0.9rem;
-  }
-
-  .theme-toggle__option {
-    padding: 0.42rem 0.48rem;
-    font-size: 0.56rem;
-    letter-spacing: 0.16em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle,
-  .theme-toggle__option,
-  .theme-toggle__dot {
-    transition: none;
   }
 }
