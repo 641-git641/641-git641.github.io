@@ -100,7 +100,7 @@ export default function HomeContent({
     observer.observe(clock);
 
     return () => observer.disconnect();
-  }, []);
+  }, [view]);
 
   return (
     <div className="hero__content" aria-hidden={!opened}>

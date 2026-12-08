@@ -90,9 +90,6 @@ function Reader({ post, index }: { post: Post; index: number }) {
           </div>
 
           <footer className="blog__foot">
-            <span className="blog__eof" aria-hidden="true">
-              终
-            </span>
             <span className="blog__foot-date">{post.date}</span>
           </footer>
         </div>
@@ -107,7 +104,9 @@ function Reader({ post, index }: { post: Post; index: number }) {
 
 export default function BlogView({ current }: Props) {
   const [active, setActive] = useState(0);
-  const post = POSTS[active];
+  // Keep a stale selection from pointing past a shortened post list.
+  const selected = Math.min(active, POSTS.length - 1);
+  const post = POSTS[selected];
 
   return (
     <div
@@ -123,7 +122,7 @@ export default function BlogView({ current }: Props) {
 
         <ol className="blog__list">
           {POSTS.map((entry, index) => {
-            const isActive = index === active;
+            const isActive = index === selected;
             return (
               <li key={entry.slug}>
                 <button
@@ -146,13 +145,13 @@ export default function BlogView({ current }: Props) {
         <div className="blog__index-foot">
           <span className="blog__index-year">二〇二六</span>
           <span className="blog__index-position">
-            {pad(active + 1)}
+            {pad(selected + 1)}
             <small> / {pad(POSTS.length)}</small>
           </span>
         </div>
       </aside>
 
-      <Reader post={post} index={active} />
+      <Reader post={post} index={selected} />
     </div>
   );
 }

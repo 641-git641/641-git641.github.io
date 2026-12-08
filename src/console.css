@@ -180,7 +180,7 @@
   display: grid;
   grid-template-columns: 168px minmax(0, 1fr) 168px;
   column-gap: 22px;
-  transform: translateY(-10px);
+  /* No vertical shift: the glass aperture is measured against this dial. */
 }
 
 .view--blog {
