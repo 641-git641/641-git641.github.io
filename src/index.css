@@ -459,6 +459,8 @@ canvas {
 }
 
 .wordmark__text {
+  display: grid;
+  place-items: center;
   margin: 0 -0.32em 0 0;
   color: #fff;
   font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif;
@@ -472,6 +474,39 @@ canvas {
     0 0 12px rgba(5, 9, 10, 0.6),
     0 0 28px rgba(5, 9, 10, 0.24);
   animation: wordmark-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* The mark trades its name for the section title without moving the line. */
+.wordmark__word {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.5s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s ease;
+}
+
+.wordmark__word--alt {
+  font-family:
+    'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif;
+  font-size: 1em;
+  font-weight: 300;
+  letter-spacing: 0.36em;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(0.34em);
+}
+
+.wordmark__text.is-blog .wordmark__word--brand {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(-0.3em);
+}
+
+.wordmark__text.is-blog .wordmark__word--alt {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  transition-delay: 0.08s;
 }
 
 .wordmark--light .wordmark__text {

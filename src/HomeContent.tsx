@@ -1,18 +1,25 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import Ascii404 from './Ascii404';
+import BlogView from './BlogView';
 import CalendarMonth from './CalendarMonth';
 import ChinaClock from './ChinaClock';
 import ThemeToggle from './ThemeToggle';
 import WeatherBlock from './WeatherBlock';
 import { useChinaNow } from './useChinaNow';
+import { POSTS } from './posts';
 import type { Theme } from './ascii-sharks';
 import githubAvatar from './assets/github-avatar.jpg';
 
+export type ConsoleView = 'home' | 'blog';
+
 type Props = {
   opened: boolean;
+  view: ConsoleView;
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
   onClose: () => void;
+  onOpenBlog: () => void;
+  onBackHome: () => void;
 };
 
 const WEEKDAYS_CN = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -29,15 +36,40 @@ function BookIcon() {
 
 export default function HomeContent({
   opened,
+  view,
   theme,
   onThemeChange,
   onClose,
+  onOpenBlog,
+  onBackHome,
 }: Props) {
   const china = useChinaNow();
   const weekday =
     WEEKDAYS_CN[new Date(china.year, china.month - 1, china.day).getDay()];
 
   const consoleRef = useRef<HTMLDivElement | null>(null);
+  const articleRef = useRef<HTMLButtonElement | null>(null);
+  const previousView = useRef<ConsoleView>(view);
+
+  const homeActive = opened && view === 'home';
+  const blogActive = opened && view === 'blog';
+
+  // Move focus with the page: the entry you came from stays reachable.
+  useEffect(() => {
+    const previous = previousView.current;
+    previousView.current = view;
+
+    if (!opened || previous === view) return;
+
+    if (view === 'blog') {
+      const entry = consoleRef.current?.querySelector<HTMLButtonElement>(
+        '.blog__entry.is-active',
+      );
+      entry?.focus({ preventScroll: true });
+    } else {
+      articleRef.current?.focus({ preventScroll: true });
+    }
+  }, [view, opened]);
 
   // Keep the cut-out centred on the dial at every size: the aperture geometry
   // is measured, not guessed.
@@ -48,6 +80,8 @@ export default function HomeContent({
     const clock = root.querySelector<HTMLElement>('.clock');
     if (!clock) return;
 
+    const wordmark = root.closest<HTMLElement>('.wordmark');
+
     const sync = () => {
       const box = root.getBoundingClientRect();
       const dial = clock.getBoundingClientRect();
@@ -56,6 +90,8 @@ export default function HomeContent({
         `${dial.top + dial.height / 2 - box.top}px`,
       );
       root.style.setProperty('--hole-r', `${dial.width / 2 - 18}px`);
+      // Phones centre the whole page from the sheet's real height.
+      wordmark?.style.setProperty('--console-h', `${box.height}px`);
     };
 
     sync();
@@ -68,18 +104,36 @@ export default function HomeContent({
 
   return (
     <div className="hero__content" aria-hidden={!opened}>
-      <div className="console" ref={consoleRef}>
+      <div
+        className={`console${view === 'blog' ? ' is-blog' : ''}`}
+        ref={consoleRef}
+      >
         <div className="console__glass" aria-hidden="true" />
-        <div className="console__frame" aria-hidden="true" />
+        <div className="console__seal" aria-hidden="true" />
 
         <header className="console__head">
-          <p className="console__hello">
-            <span className="console__hello-cn">欢迎</span>
-            <span className="console__hello-sep" aria-hidden="true" />
-            <span className="console__hello-en">Welcome</span>
-            <span className="console__hello-sep" aria-hidden="true" />
-            <span className="console__hello-jp">ようこそ</span>
-          </p>
+          <div className="console__titles">
+            <p
+              className={`console__hello${view === 'blog' ? ' is-off' : ''}`}
+              aria-hidden={view === 'blog'}
+            >
+              <span className="console__hello-cn">欢迎</span>
+              <span className="console__hello-sep" aria-hidden="true" />
+              <span className="console__hello-en">Welcome</span>
+              <span className="console__hello-sep" aria-hidden="true" />
+              <span className="console__hello-jp">ようこそ</span>
+            </p>
+
+            <p
+              className={`console__section${view === 'blog' ? ' is-on' : ''}`}
+              aria-hidden={view !== 'blog'}
+            >
+              <span className="console__section-cn">文章索引</span>
+              <span className="console__section-meta">
+                共 {POSTS.length} 篇
+              </span>
+            </p>
+          </div>
 
           <div className="console__controls">
             <ThemeToggle
@@ -91,10 +145,10 @@ export default function HomeContent({
             <button
               type="button"
               className="console__back"
-              onClick={onClose}
+              onClick={view === 'blog' ? onBackHome : onClose}
               disabled={!opened}
               tabIndex={opened ? 0 : -1}
-              aria-label="返回原界面"
+              aria-label={view === 'blog' ? '返回主面板' : '返回原界面'}
             >
               <span className="console__back-arrow" aria-hidden="true">
                 ←
@@ -104,88 +158,113 @@ export default function HomeContent({
           </div>
         </header>
 
-        <section className="rail" aria-label="身份与链接">
-          <div className="rail__id">
-            <a
-              className="rail__avatar"
-              href="https://github.com/641-git641"
-              target="_blank"
-              rel="noreferrer"
-              tabIndex={opened ? 0 : -1}
-              aria-label="打开 GitHub：641-git641"
-            >
-              <img src={githubAvatar} alt="" />
-            </a>
-            <span className="rail__idtext">
-              <span className="rail__name">641-git641</span>
-              <span className="rail__city">广州</span>
-            </span>
-          </div>
+        <div className="console__body">
+          <div
+            className={`view view--home${homeActive ? ' is-current' : ''}`}
+            aria-hidden={!homeActive}
+            inert={!homeActive}
+          >
+            <section className="rail" aria-label="身份与链接">
+              <div className="rail__id">
+                <a
+                  className="rail__avatar"
+                  href="https://github.com/641-git641"
+                  target="_blank"
+                  rel="noreferrer"
+                  tabIndex={homeActive ? 0 : -1}
+                  aria-label="打开 GitHub：641-git641"
+                >
+                  <img src={githubAvatar} alt="" />
+                </a>
+                <span className="rail__idtext">
+                  <span className="rail__name">641-git641</span>
+                  <span className="rail__city">广州</span>
+                </span>
+              </div>
 
-          <div className="rail__links">
-            <div className="rail__article" aria-label="文章，即将开放">
-              <span className="rail__article-icon">
-                <BookIcon />
-              </span>
-              <span className="rail__article-text">
-                <span className="rail__article-title">文章</span>
-                <span className="rail__article-note">即将开放</span>
-              </span>
-              <span className="rail__article-arrow" aria-hidden="true">
-                →
-              </span>
+              <div className="rail__links">
+                <button
+                  type="button"
+                  className="rail__article"
+                  onClick={onOpenBlog}
+                  ref={articleRef}
+                  disabled={!homeActive}
+                  tabIndex={homeActive ? 0 : -1}
+                  aria-label="打开文章索引"
+                >
+                  <span className="rail__article-icon">
+                    <BookIcon />
+                  </span>
+                  <span className="rail__article-text">
+                    <span className="rail__article-title">文章</span>
+                    <span className="rail__article-note">
+                      共 {POSTS.length} 篇
+                    </span>
+                  </span>
+                  <span className="rail__article-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </button>
+
+                <div className="rail__social">
+                  <a
+                    className="rail__link rail__link--external"
+                    href="https://github.com/641-git641"
+                    target="_blank"
+                    rel="noreferrer"
+                    tabIndex={homeActive ? 0 : -1}
+                  >
+                    GitHub
+                    <span className="rail__arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+
+                  <Ascii404 theme={theme} opened={homeActive} />
+                </div>
+              </div>
+            </section>
+
+            <div className="stage">
+              <ChinaClock
+                hour={china.hour}
+                minute={china.minute}
+                second={china.second}
+              />
+
+              <div className="stage__time" aria-hidden="true">
+                <span>
+                  {china.hour}:{china.minute}
+                </span>
+                <span className="stage__seconds">:{china.second}</span>
+              </div>
+
+              <div className="stage__date">
+                <span>
+                  {china.month}月{china.day}日
+                </span>
+                <span className="stage__dot" aria-hidden="true" />
+                <span>{weekday}</span>
+                <span className="stage__dot" aria-hidden="true" />
+                <span className="stage__lunar">农历{china.lunarLabel}</span>
+              </div>
             </div>
 
-            <a
-              className="rail__link rail__link--external"
-              href="https://github.com/641-git641"
-              target="_blank"
-              rel="noreferrer"
-              tabIndex={opened ? 0 : -1}
-            >
-              GitHub
-              <span className="rail__arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-
-            <Ascii404 theme={theme} opened={opened} />
-          </div>
-        </section>
-
-        <div className="stage">
-          <ChinaClock
-            hour={china.hour}
-            minute={china.minute}
-            second={china.second}
-          />
-
-          <div className="stage__time" aria-hidden="true">
-            <span>
-              {china.hour}:{china.minute}
-            </span>
-            <span className="stage__seconds">:{china.second}</span>
+            <aside className="side" aria-label="日历与天气">
+              <CalendarMonth
+                year={china.year}
+                month={china.month}
+                day={china.day}
+              />
+              <WeatherBlock />
+            </aside>
           </div>
 
-          <div className="stage__date">
-            <span>
-              {china.month}月{china.day}日
-            </span>
-            <span className="stage__dot" aria-hidden="true" />
-            <span>{weekday}</span>
-            <span className="stage__dot" aria-hidden="true" />
-            <span className="stage__lunar">农历{china.lunarLabel}</span>
-          </div>
+          <BlogView current={blogActive} />
         </div>
 
-        <aside className="side" aria-label="日历与天气">
-          <CalendarMonth
-            year={china.year}
-            month={china.month}
-            day={china.day}
-          />
-          <WeatherBlock />
-        </aside>
+        <div className="console__frame" aria-hidden="true" />
+        <div className="console__scan" aria-hidden="true" />
       </div>
     </div>
   );
