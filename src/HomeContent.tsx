@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import Ascii404 from './Ascii404';
+import AsciiName from './AsciiName';
 import BlogView from './BlogView';
 import CalendarMonth from './CalendarMonth';
 import ChinaClock from './ChinaClock';
@@ -129,9 +130,6 @@ export default function HomeContent({
               aria-hidden={view !== 'blog'}
             >
               <span className="console__section-cn">文章索引</span>
-              <span className="console__section-meta">
-                共 {POSTS.length} 篇
-              </span>
             </p>
           </div>
 
@@ -177,7 +175,7 @@ export default function HomeContent({
                   <img src={githubAvatar} alt="" />
                 </a>
                 <span className="rail__idtext">
-                  <span className="rail__name">641-git641</span>
+                  <AsciiName opened={homeActive} theme={theme} />
                   <span className="rail__city">广州</span>
                 </span>
               </div>

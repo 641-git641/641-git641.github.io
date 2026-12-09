@@ -69,14 +69,6 @@ function Reader({ post, index }: { post: Post; index: number }) {
       >
         <div className="blog__article" key={post.slug}>
           <header className="blog__head">
-            <p className="blog__meta">
-              <span>{post.date}</span>
-              <span className="blog__meta-dot" aria-hidden="true" />
-              <span>{post.minutes} 分钟</span>
-              <span className="blog__meta-dot" aria-hidden="true" />
-              <span className="blog__meta-tag">{post.tag}</span>
-            </p>
-
             <h2 className="blog__title">{post.title}</h2>
             <p className="blog__summary">{post.excerpt}</p>
           </header>
@@ -88,10 +80,6 @@ function Reader({ post, index }: { post: Post; index: number }) {
               <Block key={blockIndex} block={block} />
             ))}
           </div>
-
-          <footer className="blog__foot">
-            <span className="blog__foot-date">{post.date}</span>
-          </footer>
         </div>
       </div>
 
@@ -116,8 +104,7 @@ export default function BlogView({ current }: Props) {
     >
       <aside className="blog__index" aria-label="文章索引">
         <div className="blog__index-head">
-          <span className="blog__index-label">索引</span>
-          <span className="blog__index-count">{pad(POSTS.length)}</span>
+          <span className="blog__index-count">共 {POSTS.length} 篇</span>
         </div>
 
         <ol className="blog__list">
@@ -143,7 +130,6 @@ export default function BlogView({ current }: Props) {
         </ol>
 
         <div className="blog__index-foot">
-          <span className="blog__index-year">二〇二六</span>
           <span className="blog__index-position">
             {pad(selected + 1)}
             <small> / {pad(POSTS.length)}</small>
