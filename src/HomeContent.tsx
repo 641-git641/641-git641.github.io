@@ -205,18 +205,33 @@ export default function HomeContent({
                 </button>
 
                 <div className="rail__social">
-                  <a
-                    className="rail__link rail__link--external"
-                    href="https://github.com/641-git641"
-                    target="_blank"
-                    rel="noreferrer"
-                    tabIndex={homeActive ? 0 : -1}
-                  >
-                    GitHub
-                    <span className="rail__arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
+                  <div className="rail__pair">
+                    <a
+                      className="rail__link rail__link--external"
+                      href="https://github.com/641-git641"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={homeActive ? 0 : -1}
+                    >
+                      GitHub
+                      <span className="rail__arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+
+                    <a
+                      className="rail__link rail__link--external"
+                      href="https://github.com/641-git641/OmniDesk-Only-Display"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={homeActive ? 0 : -1}
+                    >
+                      项目推荐
+                      <span className="rail__arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </div>
 
                   <Ascii404 theme={theme} opened={homeActive} />
                 </div>

@@ -547,6 +547,12 @@
   gap: 12px;
 }
 
+.rail__pair {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .rail__404 {
   display: block;
   width: 100%;
@@ -1234,6 +1240,10 @@
     gap: 10px;
   }
 
+  .rail__pair {
+    gap: 10px;
+  }
+
   .rail__link--external {
     font-size: 0.8rem;
   }
@@ -1378,6 +1388,10 @@
   }
 
   .rail__social {
+    gap: 8px;
+  }
+
+  .rail__pair {
     gap: 8px;
   }
 
